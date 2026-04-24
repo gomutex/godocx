@@ -188,6 +188,21 @@ func (r *Run) AddBreak(breakType *stypes.BreakType) {
 	})
 }
 
+// AddTab adds a tab character (<w:tab/>) to this run.
+//
+// Example:
+//
+//	run.AddTab()
+//
+// Returns:
+//   - *Run: The Run instance for chaining.
+func (r *Run) AddTab() *Run {
+	r.ct.Children = append(r.ct.Children, ctypes.RunChild{
+		Tab: &ctypes.Empty{},
+	})
+	return r
+}
+
 // Style sets the style of the run.
 func (r *Run) Style(value string) *Run {
 	r.getProp().Style = ctypes.NewRunStyle(value)
